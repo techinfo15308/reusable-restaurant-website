@@ -1,0 +1,98 @@
+import {
+  ArrowRight,
+  Award,
+  Beef,
+  CakeSlice,
+  Calendar,
+  CalendarDays,
+  Check,
+  ChefHat,
+  ChevronDown,
+  Clock,
+  CreditCard,
+  Fish,
+  Flame,
+  GlassWater,
+  Heart,
+  Leaf,
+  Mail,
+  MapPin,
+  Menu as MenuIcon,
+  MilkOff,
+  Music,
+  NutOff,
+  ParkingCircle,
+  PartyPopper,
+  Phone,
+  Pizza,
+  Quote,
+  Salad,
+  ShieldCheck,
+  Soup,
+  Sparkles,
+  Star,
+  ThumbsUp,
+  Truck,
+  Users,
+  Utensils,
+  WheatOff,
+  Wifi,
+  Wine,
+  X,
+} from "lucide-react";
+import type { IconName } from "@/types/icons";
+
+type IconComponent = typeof Utensils;
+
+const ICONS: Record<IconName, IconComponent> = {
+  utensils: Utensils,
+  "chef-hat": ChefHat,
+  wine: Wine,
+  leaf: Leaf,
+  flame: Flame,
+  clock: Clock,
+  "map-pin": MapPin,
+  phone: Phone,
+  mail: Mail,
+  star: Star,
+  award: Award,
+  users: Users,
+  calendar: Calendar,
+  "calendar-days": CalendarDays,
+  heart: Heart,
+  "shield-check": ShieldCheck,
+  truck: Truck,
+  wifi: Wifi,
+  parking: ParkingCircle,
+  "credit-card": CreditCard,
+  check: Check,
+  sparkles: Sparkles,
+  salad: Salad,
+  "milk-off": MilkOff,
+  "wheat-off": WheatOff,
+  "nut-off": NutOff,
+  pizza: Pizza,
+  soup: Soup,
+  "cake-slice": CakeSlice,
+  beef: Beef,
+  fish: Fish,
+  "glass-water": GlassWater,
+  "party-popper": PartyPopper,
+  music: Music,
+  "arrow-right": ArrowRight,
+  "chevron-down": ChevronDown,
+  menu: MenuIcon,
+  x: X,
+  quote: Quote,
+  "thumbs-up": ThumbsUp,
+};
+
+interface IconProps extends React.SVGProps<SVGSVGElement> {
+  name: IconName;
+  size?: number;
+}
+
+export function Icon({ name, size = 20, ...props }: IconProps) {
+  const Component = ICONS[name];
+  return <Component size={size} {...props} />;
+}

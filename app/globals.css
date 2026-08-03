@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/*
+ * Semantic color/font/radius tokens as CSS custom properties. Values are
+ * NOT set here (except a neutral fallback) — each restaurant sets them at
+ * runtime via lib/theme.ts's restaurantThemeStyle(), applied as an inline
+ * style on the /demo/[restaurant] layout wrapper. `@theme inline` just
+ * exposes them as Tailwind utilities (bg-primary, text-accent, etc.).
+ */
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-foreground: var(--color-secondary-foreground);
+  --color-accent: var(--color-accent);
+  --color-accent-foreground: var(--color-accent-foreground);
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-muted: var(--color-muted);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-border: var(--color-border);
+  --radius-theme: var(--radius);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+:root {
+  /* Every restaurant theme sets its own explicit palette — this is not an
+   * OS/browser dark-mode toggle, so opt out of automatic forced-dark
+   * repainting (e.g. Chrome's auto-dark), which otherwise inverts text
+   * colors that are only ever reachable via CSS vars. */
+  color-scheme: light;
+  --color-primary: #171717;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #404040;
+  --color-secondary-foreground: #ffffff;
+  --color-accent: #b45309;
+  --color-accent-foreground: #ffffff;
+  --color-background: #ffffff;
+  --color-foreground: #171717;
+  --color-muted: #f5f5f5;
+  --color-muted-foreground: #737373;
+  --color-border: #e5e5e5;
+  --radius: 0.5rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-accent-foreground);
+}
