@@ -1,5 +1,10 @@
 # Reusable Restaurant Website
 
+Enterprise-grade Next.js website factory for building premium business
+websites from a single reusable codebase. Powered by TypeScript, dynamic
+data files, and scalable architecture — create unlimited client demos
+without duplicating code, just add a new TS file for each new restaurant.
+
 A reusable, data-driven website platform for restaurants, cafés, and similar
 local businesses — built with Next.js 15, React 19, TypeScript, and Tailwind
 CSS. Instead of building a new site from scratch for every client, this
